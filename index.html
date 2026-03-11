@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ═══════════════════════════════════════════════════
+       SEO — TÍTULO Y DESCRIPCIÓN PRINCIPAL
+  ═══════════════════════════════════════════════════ -->
+  <title>JC Tech Partners | Consultoría Tecnológica Ecuador — CRM, ERP, Cloud y Ciberseguridad</title>
+  <meta name="description" content="Consultoría tecnológica empresarial en Ecuador. Diagnóstico gratuito de 30 min. Implementamos CRM, ERP, soluciones Cloud AWS y ciberseguridad para PYMES y corporaciones en Quito, Guayaquil, Cuenca y todo Ecuador." />
+  <meta name="keywords" content="consultoría tecnológica Ecuador, CRM Ecuador, ERP Ecuador, software empresarial Ecuador, transformación digital Ecuador, ciberseguridad empresarial Ecuador, AWS Ecuador, consultoría IT Quito, consultoría IT Guayaquil, software PYMES Ecuador, automatización comercial Ecuador, ERP Quito, CRM Quito, consultoría tecnológica Quito, consultoría tecnológica Guayaquil, digitalización empresas Ecuador, auditoría tecnológica Ecuador, JC Tech Partners" />
+  <meta name="author" content="JC Tech Partners" />
+  <meta name="robots" content="index, follow" />
+  <meta name="language" content="Spanish" />
+  <meta name="geo.region" content="EC" />
+  <meta name="geo.placename" content="Ecuador" />
+  <link rel="canonical" href="https://jctechpartners.ec/" />
+
+  <!-- ═══════════════════════════════════════════════════
+       SEO — OPEN GRAPH (WhatsApp, LinkedIn, Facebook)
+  ═══════════════════════════════════════════════════ -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jctechpartners.ec/" />
+  <meta property="og:title" content="JC Tech Partners | Consultoría Tecnológica Ecuador" />
+  <meta property="og:description" content="Auditoría tecnológica gratuita de 30 minutos. Diagnosticamos, capacitamos e integramos CRM, ERP y soluciones Cloud para empresas en Ecuador." />
+  <meta property="og:image" content="https://jctechpartners.ec/LOGO.png" />
+  <meta property="og:locale" content="es_EC" />
+  <meta property="og:site_name" content="JC Tech Partners" />
+
+  <!-- ═══════════════════════════════════════════════════
+       SEO — TWITTER / X CARD
+  ═══════════════════════════════════════════════════ -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="JC Tech Partners | Consultoría Tecnológica Ecuador" />
+  <meta name="twitter:description" content="Auditoría tecnológica gratuita. CRM, ERP, Cloud y Ciberseguridad para empresas ecuatorianas." />
+  <meta name="twitter:image" content="https://jctechpartners.ec/LOGO.png" />
+
+  <!-- ═══════════════════════════════════════════════════
+       SEO — SCHEMA.ORG (Google Business / Rich Results)
+  ═══════════════════════════════════════════════════ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "JC Tech Partners",
+    "description": "Consultoría tecnológica empresarial en Ecuador. Diagnóstico, capacitación e integración de CRM, ERP, Cloud AWS y ciberseguridad para PYMES y corporaciones.",
+    "url": "https://jctechpartners.ec",
+    "logo": "https://jctechpartners.ec/LOGO.png",
+    "email": "jctechpartners@gmail.com",
+    "telephone": "+593995322281",
+    "areaServed": "Ecuador",
+    "serviceType": ["Consultoría Tecnológica","CRM","ERP","Cloud Computing","Ciberseguridad","Capacitación Empresarial"],
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "EC",
+      "addressRegion": "Ecuador"
+    },
+    "sameAs": [],
+    "offers": {
+      "@type": "Offer",
+      "name": "Auditoría Tecnológica Gratuita",
+      "description": "Diagnóstico tecnológico gratuito de 30 minutos para empresas ecuatorianas",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@0.383.0/dist/umd/lucide.min.js"></script>
+  <!-- EmailJS -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <script>
+    /*
+    ╔══════════════════════════════════════════════════════╗
+    ║  CONFIGURACIÓN EMAILJS — reemplaza los 3 valores    ║
+    ║  con los tuyos de emailjs.com                       ║
+    ╚══════════════════════════════════════════════════════╝
+    */
+    const EMAILJS_PUBLIC_KEY  = '0Rmks0ff8xNTXQLqn';
+    const EMAILJS_SERVICE_ID  = 'service_dhcw5vf';
+    const EMAILJS_TEMPLATE_ID = 'template_tnta8z7';
+
+    document.addEventListener('alpine:init', () => {
+      emailjs.init(EMAILJS_PUBLIC_KEY);
+
+      Alpine.data('app', () => ({
+        moveCursor(e) {
+          const dot = document.getElementById('cursorDot');
+          const ring = document.getElementById('cursorRing');
+          if (!dot || !ring) return;
+          dot.style.left = e.clientX + 'px'; dot.style.top = e.clientY + 'px';
+          setTimeout(() => { ring.style.left = e.clientX + 'px'; ring.style.top = e.clientY + 'px'; }, 80);
+        }
+      }));
+
+      Alpine.data('contactForm', () => ({
+        name:'', role:'', company:'', email:'', city:'', need:'', phone:'',
+        status: 'idle',
+        get canSubmit() { return this.name.trim() && this.email.trim() && this.phone.trim() && this.status !== 'sending'; },
+        async submitForm() {
+          if (!this.canSubmit) return;
+          this.status = 'sending';
+          try {
+            await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+              to_email:   'jctechpartners@gmail.com',
+              from_name:  this.name,
+              from_email: this.email,
+              phone:      this.phone,
+              company:    this.company || 'No especificada',
+              role:       this.role    || 'No especificado',
+              city:       this.city    || 'No especificada',
+              need:       this.need    || 'No especificada',
+              fecha:      'Por definir',
+              hora:       'Por definir',
+              mensaje:    'Solicitud de Auditoría Tecnológica VIP desde jctechpartners.ec'
+            });
+            if (typeof gtag === 'function') {
+              gtag('event', 'conversion', { 'send_to': 'AW-XXXXXXXXX/XXXXXXXXX' });
+            }
+            window.location.href = 'gracias.html';
+          } catch(err) {
+            console.error('EmailJS error:', err);
+            this.status = 'error';
+            setTimeout(() => { this.status = 'idle'; }, 7000);
+          }
+        }
+      }));
+    });
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+
+  <style>
+    *{box-sizing:border-box}
+    html{background:#0A0F1C;overflow-x:hidden;max-width:100vw}
+    .text-silver{color:#CBD5E8 !important}
+    body{font-family:'Plus Jakarta Sans',sans-serif;background:#0A0F1C;color:#CBD5E8;overflow-x:hidden;max-width:100vw;cursor:none}
+    section,nav{overflow-x:hidden;max-width:100vw}
+    @media (hover:none),(pointer:coarse){body{cursor:auto}.cursor-dot,.cursor-ring{display:none!important}}
+    body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:0.35}
+    .cursor-dot{width:8px;height:8px;background:#00E5FF;border-radius:50%;position:fixed;pointer-events:none;z-index:99999;transform:translate(-50%,-50%)}
+    .cursor-ring{width:36px;height:36px;border:1.5px solid rgba(0,229,255,0.5);border-radius:50%;position:fixed;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:left .12s ease,top .12s ease,width .2s ease,height .2s ease,border-color .2s ease,background .2s ease}
+    .cursor-ring.hovered{width:56px;height:56px;border-color:rgba(0,229,255,0.9);background:rgba(0,229,255,0.05)}
+    .grid-bg{background-image:linear-gradient(rgba(0,229,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,0.03) 1px,transparent 1px);background-size:60px 60px}
+    .glass-card{background:rgba(255,255,255,0.03);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.07);transition:all .4s cubic-bezier(.23,1,.32,1)}
+    .glass-card:hover{background:rgba(0,229,255,0.04);border-color:rgba(0,229,255,0.22);transform:translateY(-5px);box-shadow:0 20px 50px rgba(0,229,255,0.07)}
+    .glass-card-static{background:rgba(255,255,255,0.03);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.07)}
+    .navbar-glass{background:rgba(10,15,28,0.82);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid rgba(255,255,255,0.06)}
+    .btn-electric{position:relative;background:linear-gradient(135deg,#00E5FF,#0099cc);color:#0A0F1C;font-weight:800;letter-spacing:.02em;overflow:hidden;transition:all .3s cubic-bezier(.23,1,.32,1);display:inline-block}
+    .btn-electric:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 10px 40px rgba(0,229,255,0.45)}
+    .btn-electric:disabled{opacity:0.5;cursor:not-allowed;transform:none}
+    .btn-outline{border:1px solid rgba(0,229,255,0.4);color:#00E5FF;background:transparent;transition:all .3s ease;display:inline-block}
+    .btn-outline:hover{background:rgba(0,229,255,0.08);border-color:#00E5FF;box-shadow:0 0 30px rgba(0,229,255,0.18);transform:translateY(-2px)}
+    .reveal{opacity:0;transform:translateY(45px);transition:opacity .85s cubic-bezier(.23,1,.32,1),transform .85s cubic-bezier(.23,1,.32,1)}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    .reveal-delay-1{transition-delay:.12s}.reveal-delay-2{transition-delay:.24s}.reveal-delay-3{transition-delay:.36s}.reveal-delay-4{transition-delay:.48s}
+    .text-gradient{background:linear-gradient(135deg,#00E5FF 0%,#ffffff 50%,#00E5FF 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;background-size:200% auto;animation:textShine 4s linear infinite}
+    @keyframes textShine{0%{background-position:0% center}100%{background-position:200% center}}
+    .scan-line{position:absolute;width:100%;height:2px;background:linear-gradient(90deg,transparent,rgba(0,229,255,0.35),transparent);animation:scanAnim 7s linear infinite;pointer-events:none}
+    @keyframes scanAnim{0%{top:-2px}100%{top:100%}}
+    @keyframes floatAnim{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+    .float-anim{animation:floatAnim 6s ease-in-out infinite}
+    @keyframes glowPulse{0%,100%{box-shadow:0 0 20px rgba(0,229,255,0.3),0 0 60px rgba(0,229,255,0.1)}50%{box-shadow:0 0 40px rgba(0,229,255,0.6),0 0 100px rgba(0,229,255,0.2)}}
+    .glow-pulse{animation:glowPulse 3s ease-in-out infinite}
+    .orb{border-radius:50%;filter:blur(80px);position:absolute;pointer-events:none}
+    .nav-link{position:relative;color:#A8B2C8;transition:color .3s ease;font-size:.875rem;font-weight:500;letter-spacing:.03em}
+    .nav-link::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:#00E5FF;transition:width .3s ease}
+    .nav-link:hover{color:#00E5FF}.nav-link:hover::after{width:100%}
+    .tag-pill{background:rgba(0,229,255,0.08);border:1px solid rgba(0,229,255,0.2);color:#00E5FF}
+    .stat-block{border-left:2px solid rgba(0,229,255,0.3)}
+    .input-glass{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);color:#CBD5E8;transition:all .3s ease;width:100%}
+    .input-glass:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,229,255,0.03);box-shadow:0 0 0 3px rgba(0,229,255,0.08)}
+    .input-glass::placeholder{color:rgba(168,178,200,0.4)}
+    .input-glass option{background:#111827;color:#CBD5E8}
+    .hero-title{font-size:clamp(2.6rem,6.5vw,6rem)}
+    ::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:#0A0F1C}::-webkit-scrollbar-thumb{background:rgba(0,229,255,0.3);border-radius:2px}
+    .contact-row{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);transition:all .25s ease}
+    .status-success{background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.3);color:#4ade80}
+    .status-error{background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);color:#f87171}
+    .status-sending{background:rgba(0,229,255,0.08);border:1px solid rgba(0,229,255,0.2);color:#00E5FF}
+    @keyframes spin{to{transform:rotate(360deg)}}.spin{animation:spin 1s linear infinite;display:inline-block}
+    /* Caso de éxito card */
+    .caso-card{background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.06);border-radius:20px;transition:all .4s cubic-bezier(.23,1,.32,1);overflow:hidden;position:relative}
+    .caso-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;opacity:0;transition:opacity .3s ease}
+    .caso-card:hover{transform:translateY(-6px);box-shadow:0 24px 60px rgba(0,229,255,0.08)}
+    .caso-card:hover::before{opacity:1}
+    .caso-card.color-1::before{background:linear-gradient(90deg,transparent,#00E5FF,transparent)}
+    .caso-card.color-2::before{background:linear-gradient(90deg,transparent,#60a5fa,transparent)}
+    .caso-card.color-3::before{background:linear-gradient(90deg,transparent,#a78bfa,transparent)}
+    .caso-card.color-4::before{background:linear-gradient(90deg,transparent,#fbbf24,transparent)}
+    /* Quote */
+    .quote-mark{font-size:4rem;line-height:0.5;color:#00E5FF;opacity:0.3;font-family:Georgia,serif;position:absolute;top:20px;left:20px}
+    /* Experiencia timeline */
+    .exp-line{width:2px;background:linear-gradient(180deg,#00E5FF,rgba(0,229,255,0.1));flex-shrink:0;margin-top:6px}
+    .exp-dot{width:10px;height:10px;border-radius:50%;background:#00E5FF;box-shadow:0 0 12px rgba(0,229,255,0.6);flex-shrink:0;margin-top:4px}
+    /* Progress bar animada */
+    .prog-bar{height:6px;border-radius:3px;background:rgba(255,255,255,0.06);overflow:hidden}
+    .prog-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,#00E5FF,#0099cc);transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.23,1,.32,1)}
+    .prog-fill.animated{transform:scaleX(1)}
+  </style>
+</head>
+
+<body x-data="app()" @mousemove="moveCursor($event)">
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ═══════════ NAVBAR ═══════════ -->
+<nav class="navbar-glass fixed top-0 left-0 right-0 z-50 px-6 py-3" x-data="{open:false}">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <a href="#inicio" style="filter:drop-shadow(0 0 10px rgba(0,229,255,0.4));transition:filter .3s ease;" onmouseover="this.style.filter='drop-shadow(0 0 18px rgba(0,229,255,0.75))'" onmouseout="this.style.filter='drop-shadow(0 0 10px rgba(0,229,255,0.4))'">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 80" height="46" width="auto" role="img" aria-label="JC Tech Partners">
+        <polygon points="22,14 44,6 44,38 22,46" fill="#1a2744" stroke="#00E5FF" stroke-width="0.8"/>
+        <polygon points="44,6 62,14 62,46 44,38" fill="#0f1a30" stroke="#00E5FF" stroke-width="0.8"/>
+        <polygon points="22,46 44,38 62,46 40,54" fill="#243058" stroke="#00E5FF" stroke-width="0.8"/>
+        <line x1="42" y1="30" x2="20" y2="14" stroke="#00E5FF" stroke-width="0.7" opacity="0.7"/>
+        <line x1="42" y1="30" x2="62" y2="14" stroke="#00E5FF" stroke-width="0.7" opacity="0.7"/>
+        <line x1="42" y1="30" x2="42" y2="6"  stroke="#00E5FF" stroke-width="0.7" opacity="0.7"/>
+        <line x1="42" y1="30" x2="62" y2="46" stroke="#00E5FF" stroke-width="0.7" opacity="0.5"/>
+        <line x1="42" y1="30" x2="22" y2="46" stroke="#00E5FF" stroke-width="0.7" opacity="0.5"/>
+        <circle cx="42" cy="30" r="2.5" fill="#00E5FF" opacity="0.9"/>
+        <circle cx="20" cy="14" r="2"   fill="#00E5FF" opacity="0.7"/>
+        <circle cx="62" cy="14" r="2"   fill="#00E5FF" opacity="0.7"/>
+        <circle cx="42" cy="6"  r="2"   fill="#00E5FF" opacity="0.8"/>
+        <circle cx="62" cy="46" r="1.5" fill="#00E5FF" opacity="0.6"/>
+        <circle cx="22" cy="46" r="1.5" fill="#00E5FF" opacity="0.6"/>
+        <text x="33" y="35" font-family="Arial Black,sans-serif" font-weight="900" font-size="14" fill="url(#jcG)" letter-spacing="-1">JC</text>
+        <defs><linearGradient id="jcG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#a8c8ff"/></linearGradient></defs>
+        <text x="72" y="28" font-family="'Plus Jakarta Sans',Arial,sans-serif" font-weight="800" font-size="13" fill="#ffffff" letter-spacing="1.5">JC TECH PARTNERS</text>
+        <text x="72" y="44" font-family="'Space Mono',monospace" font-size="7.5" fill="#00E5FF" letter-spacing="2">DIAGNÓSTICO &amp; INTEGRACIÓN TEC.</text>
+      </svg>
+    </a>
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#inicio" class="nav-link">Inicio</a>
+      <a href="#diagnostico" class="nav-link">La Clínica</a>
+      <a href="#metodologia" class="nav-link">Metodología</a>
+      <a href="#capacitacion" class="nav-link">Capacitaciones</a>
+      <a href="#casos" class="nav-link">Casos de Éxito</a>
+      <a href="#contacto" class="nav-link">Contacto VIP</a>
+    </div>
+    <a href="#contacto" class="hidden md:inline-block btn-electric px-5 py-2.5 rounded-lg text-sm cursor-none">Auditoría Gratuita →</a>
+    <button @click="open=!open" class="md:hidden text-silver p-2"><i data-lucide="menu" class="w-5 h-5"></i></button>
+  </div>
+  <div x-show="open" x-transition class="md:hidden mt-4 pb-4 border-t border-white/5">
+    <div class="flex flex-col gap-4 pt-4 px-2">
+      <a href="#inicio"       class="nav-link text-base" @click="open=false">Inicio</a>
+      <a href="#diagnostico"  class="nav-link text-base" @click="open=false">La Clínica</a>
+      <a href="#metodologia"  class="nav-link text-base" @click="open=false">Metodología</a>
+      <a href="#capacitacion" class="nav-link text-base" @click="open=false">Capacitaciones</a>
+      <a href="#casos"        class="nav-link text-base" @click="open=false">Casos de Éxito</a>
+      <a href="#contacto"     class="nav-link text-base" @click="open=false">Contacto VIP</a>
+      <a href="#contacto" class="btn-electric px-5 py-3 rounded-lg text-sm text-center" @click="open=false">Auditoría Gratuita →</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section id="inicio" class="relative min-h-screen flex items-center overflow-hidden grid-bg">
+  <div class="orb w-96 h-96 top-10 -left-20" style="background:rgba(0,229,255,0.07);"></div>
+  <div class="orb w-72 h-72 bottom-20 right-10" style="background:rgba(0,100,200,0.08);"></div>
+  <div class="scan-line"></div>
+  <div class="max-w-7xl mx-auto px-6 pt-28 pb-20 w-full">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <div>
+        <div class="tag-pill inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono mb-8 reveal">
+          <span class="w-2 h-2 rounded-full animate-pulse" style="background:#00E5FF;"></span>
+          CONSULTORÍA TECNOLÓGICA B2B · ECUADOR
+        </div>
+        <h1 class="hero-title font-black leading-none mb-6 reveal" style="transition-delay:.12s;">
+          <span class="block text-white">¿Tu empresa opera<br/>con tecnología</span>
+          <span class="block text-gradient">del pasado?</span>
+        </h1>
+        <p class="text-silver leading-relaxed max-w-lg mb-4 reveal" style="font-size:1.1rem;transition-delay:.24s;">
+          Cada día sin la arquitectura tecnológica correcta, tu empresa pierde oportunidades reales.
+          <strong class="text-white">Diagnosticamos, capacitamos e integramos</strong> el ecosistema de software exacto para tu negocio en Ecuador.
+        </p>
+        <p class="font-mono text-sm tracking-widest mb-10 reveal" style="color:#00E5FF;transition-delay:.24s;">
+          "Tú dirige el crecimiento, nosotros integramos la tecnología."
+        </p>
+        <div class="flex flex-wrap gap-4 reveal" style="transition-delay:.36s;">
+          <a href="#contacto" class="btn-electric px-8 py-4 rounded-xl text-base font-bold cursor-none glow-pulse">
+            <span class="flex items-center gap-2"><i data-lucide="calendar-check" class="w-5 h-5"></i>Solicitar Auditoría VIP</span>
+          </a>
+          <a href="#casos" class="btn-outline px-8 py-4 rounded-xl text-base font-semibold cursor-none">Ver Casos de Éxito →</a>
+        </div>
+        <div class="flex flex-wrap gap-8 mt-12 reveal" style="transition-delay:.48s;">
+          <div class="stat-block pl-4"><div class="text-2xl font-black text-white">+120</div><div class="text-xs text-silver mt-0.5">Empresas diagnosticadas</div></div>
+          <div class="stat-block pl-4"><div class="text-2xl font-black text-white">30 min</div><div class="text-xs text-silver mt-0.5">Auditoría sin costo</div></div>
+          <div class="stat-block pl-4"><div class="text-2xl font-black text-white">Ecuador</div><div class="text-xs text-silver mt-0.5">Cobertura nacional</div></div>
+        </div>
+      </div>
+      <!-- Dashboard mockup -->
+      <div class="relative hidden lg:flex items-center justify-center float-anim">
+        <div class="glass-card rounded-2xl p-6 w-full max-w-md z-10">
+          <div class="flex items-center justify-between mb-6">
+            <div><div class="text-xs text-silver font-mono mb-1">DIAGNÓSTICO ACTIVO</div><div class="text-white font-bold text-sm">Tech Health Score™</div></div>
+            <div class="px-3 py-1.5 rounded-full text-xs font-bold" style="background:rgba(0,229,255,0.15);color:#00E5FF;">EVALUANDO</div>
+          </div>
+          <div class="flex justify-center mb-6">
+            <div class="relative w-28 h-28">
+              <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="8"/>
+                <circle cx="50" cy="50" r="40" fill="none" stroke="#00E5FF" stroke-width="8" stroke-dasharray="251.2" stroke-dashoffset="75" stroke-linecap="round" style="filter:drop-shadow(0 0 8px rgba(0,229,255,0.6))"/>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center"><span class="text-3xl font-black text-white">70</span><span class="text-xs text-silver">/100</span></div>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <div><div class="flex justify-between text-xs mb-1.5"><span class="text-silver">Automatización</span><span style="color:#00E5FF;" class="font-mono">32%</span></div><div class="prog-bar"><div class="prog-fill" style="width:32%" data-width="32"></div></div></div>
+            <div><div class="flex justify-between text-xs mb-1.5"><span class="text-silver">Seguridad de Datos</span><span style="color:#00E5FF;" class="font-mono">58%</span></div><div class="prog-bar"><div class="prog-fill" style="width:58%" data-width="58"></div></div></div>
+            <div><div class="flex justify-between text-xs mb-1.5"><span class="text-silver">Integración CRM</span><span class="font-mono" style="color:#eab308">45%</span></div><div class="prog-bar"><div class="prog-fill" style="width:45%;background:linear-gradient(90deg,#eab308,#ca8a04)" data-width="45"></div></div></div>
+            <div><div class="flex justify-between text-xs mb-1.5"><span class="text-silver">Costos Operativos</span><span class="font-mono" style="color:#f87171">ALTO</span></div><div class="prog-bar"><div class="prog-fill" style="width:80%;background:linear-gradient(90deg,#f87171,#dc2626)" data-width="80"></div></div></div>
+          </div>
+          <div class="mt-6 p-3 rounded-xl" style="background:rgba(0,229,255,0.06);border:1px solid rgba(0,229,255,0.15);">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background:rgba(0,229,255,0.15);"><i data-lucide="zap" class="w-4 h-4" style="color:#00E5FF;"></i></div>
+              <div><div class="text-white text-xs font-semibold">3 áreas críticas detectadas</div><div class="text-silver text-xs">Potencial de ahorro: $18K/año</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="absolute -top-4 -right-4 glass-card rounded-lg px-3 py-2 text-xs font-mono float-anim" style="color:#00E5FF;animation-delay:1s;">Ecuador ✓ Nacional</div>
+        <div class="absolute -bottom-4 -left-4 glass-card rounded-lg px-3 py-2 text-xs text-white font-mono float-anim" style="animation-delay:2s;">ROI &gt; 300%</div>
+      </div>
+    </div>
+  </div>
+  <div class="absolute bottom-0 left-0 right-0 h-32 pointer-events-none" style="background:linear-gradient(transparent,#0A0F1C);"></div>
+</section>
+
+<!-- ═══════════ DIAGNÓSTICO ═══════════ -->
+<section id="diagnostico" class="py-28 px-6 relative">
+  <div class="orb w-80 h-80 -right-20 top-0" style="background:rgba(0,100,200,0.06);"></div>
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16 reveal">
+      <div class="tag-pill inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono mb-6"><i data-lucide="stethoscope" class="w-3 h-3"></i> LA CLÍNICA TECNOLÓGICA</div>
+      <h2 class="text-4xl md:text-6xl font-black text-white leading-tight mb-6">Reconoce el síntoma<br/><span class="text-gradient">antes de que sea la crisis</span></h2>
+      <p class="text-silver text-lg max-w-2xl mx-auto">Hemos diagnosticado empresas en todo Ecuador. Estos tres patrones frenan el crecimiento de cada área ejecutiva.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="glass-card rounded-2xl p-8 reveal reveal-delay-1 relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-px" style="background:linear-gradient(90deg,transparent,#00E5FF,transparent);"></div>
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-6" style="background:rgba(0,229,255,0.1);border:1px solid rgba(0,229,255,0.2);"><i data-lucide="trending-down" class="w-6 h-6" style="color:#00E5FF;"></i></div>
+        <div class="text-xs font-mono tracking-widest mb-3" style="color:#00E5FF;">GERENTE COMERCIAL</div>
+        <h3 class="text-xl font-bold text-white mb-4">Oportunidades perdidas en el silencio del seguimiento</h3>
+        <p class="text-silver text-sm leading-relaxed mb-6">Tu equipo gestiona prospectos en Excel o WhatsApp. Sin CRM integrado, el 68% de seguimientos no ocurren a tiempo. Cada lead abandonado es ingreso que tu competencia ya cobró.</p>
+        <ul class="space-y-2">
+          <li class="flex items-start gap-2 text-sm text-silver"><i data-lucide="x-circle" class="w-4 h-4 mt-0.5 flex-shrink-0" style="color:#f87171;"></i>Sin visibilidad del pipeline en tiempo real</li>
+          <li class="flex items-start gap-2 text-sm text-silver"><i data-lucide="x-circle" class="w-4 h-4 mt-0.5 flex-shrink-0" style="color:#f87171;"></i>Reportes manuales que tardan días</li>
+          <li class="flex items-start gap-2 text-sm text-silver"><i data-lucide="x-circle" class="w-4 h-4 mt-0.5 flex-shrink-0" style="color:#f87171;"></i>Know-how atado a personas, no a sistemas</li>
+        </ul>
+        <div class="mt-6 pt-6 border-t border-white/5"><div class="text-sm text-white font-semibold">Solución: <span style="color:#00E5FF;">CRM + Automatización comercial</span></div></div>
+      </div>
+      <div class="glass-card rounded-2xl p-8 reveal reveal-delay-2 relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-px" style="background:linear-gradient(90deg,transparent,#60a5fa,transparent);"></div>
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-6" style="background:rgba(96,165,250,0.1);border:1px solid rgba(96,165,250,0.2);"><i data-lucide="coins" class="w-6 h-6" style="color:#60a5fa;"></i></div>
+        <div class="text-xs font-mono tracking-widest mb-3" style="color:#60a5fa;">GERENTE FINANCIERO</div>
+        <h3 class="text-xl font-bold text-white mb-4">Cierre de mes a ciegas: decisiones con datos incompletos</h3>
+        <p class="text-silver text-sm leading-relaxed mb-6">Sin ERP integrado, consolidar información financiera toma hasta 5 días de trabajo manual. Cada error de conciliación esconde costos invisibles en los informes.</p>
+        <ul class="space-y-2">
+          <li class="flex items-start gap-2 text-sm text-silver"><i data-lucide="x-circle" class="w-4 h-4 mt-0.5 flex-shrink-0" style="color:#f87171;"></i>Contabilidad desconectada de la operación</li>
+          <li class="flex items-start gap-2 text-sm text-silver"><i data-lucide="x-circle" class="w-4 h-4 mt-0.5 flex-shrink-0" style="color:#f87171;"></i>Múltiples herramientas que no se comunican</li>
+          <li class="flex items-start gap-2 text-sm text-silver"><i data-lucide="x-circle" class="w-4 h-4 mt-0.5 flex-shrink-0" style="color:#f87171;"></i>Licencias duplicadas y costos sin auditar</li>
+        </ul>
+        <div class="mt-6 pt-6 border-t border-white/5"><div class="text-sm text-white font-semibold">Solución: <span style="color:#00E5FF;">ERP Integrado + Cloud Finance</span></div></div>
+      </div>
+      <div class="glass-card rounded-2xl p-8 reveal reveal-delay-3 relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-px" style="background:linear-gradient(90deg,transparent,#a78bfa,transparent);"></div>
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-6" style="background:rgba(167,139,250,0.1);border:1px solid rgba(167,139,250,0.2);"><i data-lucide="shield-alert" class="w-6 h-6" style="color:#a78bfa;"></i></div>
+        <div class="text-xs font-mono tracking-widest mb-3" style="color:#a78bfa;">GERENTE GENERAL</div>
+        <h3 class="text-xl font-bold text-white mb-4">Crecer duele cuando la infraestructura no escala contigo</h3>
+        <p class="text-silver text-sm leading-relaxed mb-6">La tecnología actual se convierte en el cuello de botella. Información en silos, ciberseguridad reactiva, y cada nueva contratación trae semanas de caos operativo.</p>
+        <ul class="space-y-2">
+          <li class="flex items-start gap-2 text-sm text-silver"><i data-lucide="x-circle" class="w-4 h-4 mt-0.5 flex-shrink-0" style="color:#f87171;"></i>Riesgo permanente de pérdida de datos</li>
+          <li class="flex items-start gap-2 text-sm text-silver"><i data-lucide="x-circle" class="w-4 h-4 mt-0.5 flex-shrink-0" style="color:#f87171;"></i>Infraestructura que no soporta el crecimiento</li>
+          <li class="flex items-start gap-2 text-sm text-silver"><i data-lucide="x-circle" class="w-4 h-4 mt-0.5 flex-shrink-0" style="color:#f87171;"></i>Dependencia crítica de personas, no sistemas</li>
+        </ul>
+        <div class="mt-6 pt-6 border-t border-white/5"><div class="text-sm text-white font-semibold">Solución: <span style="color:#00E5FF;">Cloud + Ciberseguridad Corporativa</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ METODOLOGÍA ═══════════ -->
+<section id="metodologia" class="py-28 px-6 relative" style="background:rgba(0,229,255,0.012);">
+  <div class="orb w-96 h-96 -left-32 top-0" style="background:rgba(0,229,255,0.05);"></div>
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-20 reveal">
+      <div class="tag-pill inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono mb-6"><i data-lucide="cpu" class="w-3 h-3"></i> NUESTRA METODOLOGÍA</div>
+      <h2 class="text-4xl md:text-6xl font-black text-white leading-tight mb-6">Precisión quirúrgica,<br/><span class="text-gradient">resultados medibles</span></h2>
+      <p class="text-silver text-lg max-w-2xl mx-auto">No vendemos software. Prescribimos la solución exacta, capacitamos a tu equipo y delegamos la implementación a partners certificados.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8 relative">
+      <div class="absolute top-16 left-1/3 right-1/3 h-px hidden md:block" style="background:linear-gradient(90deg,rgba(0,229,255,0.4),rgba(0,229,255,0.1),rgba(0,229,255,0.4));"></div>
+      <div class="reveal reveal-delay-1"><div class="glass-card rounded-2xl p-8 h-full relative"><div class="absolute -top-4 left-8 w-8 h-8 rounded-full flex items-center justify-center font-black text-sm" style="background:#00E5FF;box-shadow:0 0 20px rgba(0,229,255,0.5);color:#0A0F1C;">1</div><div class="mt-4"><div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-6" style="background:rgba(0,229,255,0.08);border:1px solid rgba(0,229,255,0.15);"><i data-lucide="search" class="w-7 h-7" style="color:#00E5FF;"></i></div><div class="text-xs font-mono tracking-widest mb-3" style="color:#00E5FF;">FASE 01 · 30 MINUTOS</div><h3 class="text-2xl font-bold text-white mb-4">Diagnóstico: La Auditoría Tecnológica</h3><p class="text-silver leading-relaxed mb-6">En 30 minutos analizamos tu stack tecnológico, identificamos cuellos de botella y calculamos el impacto económico de cada ineficiencia detectada.</p><ul class="space-y-3"><li class="flex items-center gap-3 text-sm"><i data-lucide="check-circle" class="w-4 h-4 flex-shrink-0" style="color:#00E5FF;"></i><span class="text-silver">Mapeo completo del ecosistema actual</span></li><li class="flex items-center gap-3 text-sm"><i data-lucide="check-circle" class="w-4 h-4 flex-shrink-0" style="color:#00E5FF;"></i><span class="text-silver">Identificación de riesgos críticos</span></li><li class="flex items-center gap-3 text-sm"><i data-lucide="check-circle" class="w-4 h-4 flex-shrink-0" style="color:#00E5FF;"></i><span class="text-silver">Tech Health Score™ personalizado</span></li></ul><div class="mt-6 p-3 rounded-xl text-center font-mono text-sm font-bold" style="background:rgba(0,229,255,0.06);border:1px solid rgba(0,229,255,0.12);color:#00E5FF;">COMPLETAMENTE GRATUITO</div></div></div></div>
+      <div class="reveal reveal-delay-2"><div class="glass-card rounded-2xl p-8 h-full relative" style="border-color:rgba(0,229,255,0.15);"><div class="absolute -top-4 left-8 w-8 h-8 rounded-full flex items-center justify-center font-black text-sm" style="background:#00E5FF;box-shadow:0 0 20px rgba(0,229,255,0.5);color:#0A0F1C;">2</div><div class="mt-4"><div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-6" style="background:rgba(0,229,255,0.08);border:1px solid rgba(0,229,255,0.15);"><i data-lucide="presentation" class="w-7 h-7" style="color:#00E5FF;"></i></div><div class="text-xs font-mono tracking-widest mb-3" style="color:#00E5FF;">FASE 02 · PROPUESTA</div><h3 class="text-2xl font-bold text-white mb-4">Demostración y Propuesta de Valor</h3><p class="text-silver leading-relaxed mb-6">Presentamos la arquitectura ideal con demos en vivo. Calculamos el ROI proyectado y el tiempo de recuperación de inversión sin tecnicismos.</p><ul class="space-y-3"><li class="flex items-center gap-3 text-sm"><i data-lucide="check-circle" class="w-4 h-4 flex-shrink-0" style="color:#00E5FF;"></i><span class="text-silver">Demo ejecutiva sin tecnicismos</span></li><li class="flex items-center gap-3 text-sm"><i data-lucide="check-circle" class="w-4 h-4 flex-shrink-0" style="color:#00E5FF;"></i><span class="text-silver">Comparativa de proveedores certificados</span></li><li class="flex items-center gap-3 text-sm"><i data-lucide="check-circle" class="w-4 h-4 flex-shrink-0" style="color:#00E5FF;"></i><span class="text-silver">Propuesta con ROI documentado</span></li></ul></div></div></div>
+      <div class="reveal reveal-delay-3"><div class="glass-card rounded-2xl p-8 h-full relative"><div class="absolute -top-4 left-8 w-8 h-8 rounded-full flex items-center justify-center font-black text-sm" style="background:#00E5FF;box-shadow:0 0 20px rgba(0,229,255,0.5);color:#0A0F1C;">3</div><div class="mt-4"><div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-6" style="background:rgba(0,229,255,0.08);border:1px solid rgba(0,229,255,0.15);"><i data-lucide="handshake" class="w-7 h-7" style="color:#00E5FF;"></i></div><div class="text-xs font-mono tracking-widest mb-3" style="color:#00E5FF;">FASE 03 · EJECUCIÓN</div><h3 class="text-2xl font-bold text-white mb-4">Traspaso Técnico al Partner Certificado</h3><p class="text-silver leading-relaxed mb-6">Coordinamos el handoff a nuestros partners y supervisamos el proyecto como tu representante técnico independiente, sin conflicto de interés.</p><ul class="space-y-3"><li class="flex items-center gap-3 text-sm"><i data-lucide="check-circle" class="w-4 h-4 flex-shrink-0" style="color:#00E5FF;"></i><span class="text-silver">Partners certificados y auditados</span></li><li class="flex items-center gap-3 text-sm"><i data-lucide="check-circle" class="w-4 h-4 flex-shrink-0" style="color:#00E5FF;"></i><span class="text-silver">Seguimiento post-implementación</span></li><li class="flex items-center gap-3 text-sm"><i data-lucide="check-circle" class="w-4 h-4 flex-shrink-0" style="color:#00E5FF;"></i><span class="text-silver">Garantía de resultado comprometida</span></li></ul></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CAPACITACIONES ═══════════ -->
+<section id="capacitacion" class="py-28 px-6 relative overflow-hidden">
+  <div class="orb w-96 h-96 right-0 top-10" style="background:rgba(0,229,255,0.05);"></div>
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16 reveal">
+      <div class="tag-pill inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono mb-6"><i data-lucide="graduation-cap" class="w-3 h-3"></i> CAPACITACIONES EJECUTIVAS</div>
+      <h2 class="text-4xl md:text-6xl font-black text-white leading-tight mb-6">La tecnología sin adopción<br/><span class="text-gradient">es dinero desperdiciado</span></h2>
+      <p class="text-silver text-lg max-w-3xl mx-auto">Si tu equipo no domina las herramientas o las metas están mal definidas, ningún software te salvará. <strong class="text-white">Formamos a tu equipo para que ejecute con excelencia.</strong></p>
+    </div>
+    <div class="glass-card rounded-3xl p-10 md:p-14 mb-12 reveal relative overflow-hidden" style="border-color:rgba(0,229,255,0.12);">
+      <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse at 70% 50%,rgba(0,229,255,0.05),transparent 60%);"></div>
+      <div class="grid md:grid-cols-2 gap-12 items-center relative z-10">
+        <div>
+          <div class="text-xs font-mono tracking-widest mb-4" style="color:#00E5FF;">¿POR QUÉ CAPACITAMOS?</div>
+          <h3 class="text-3xl font-black text-white mb-6 leading-tight">Tu departamento comercial puede estar frenando tu crecimiento sin que lo sepas</h3>
+          <p class="text-silver leading-relaxed mb-6">Diagnosticamos no solo la tecnología, sino los procesos humanos detrás. Si tu equipo opera sin metodología clara, las metas están mal estructuradas o la adopción es baja, diseñamos un programa de capacitación a medida.</p>
+          <a href="#contacto" class="btn-electric px-8 py-4 rounded-xl text-base font-bold cursor-none inline-flex items-center gap-2"><i data-lucide="graduation-cap" class="w-5 h-5"></i><span>Solicitar diagnóstico de equipo</span></a>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="glass-card rounded-2xl p-6 text-center"><div class="w-10 h-10 rounded-xl flex items-center justify-center mx-auto mb-3" style="background:rgba(0,229,255,0.1);border:1px solid rgba(0,229,255,0.2);"><i data-lucide="target" class="w-5 h-5" style="color:#00E5FF;"></i></div><div class="text-white font-bold text-sm mb-1">Metas y KPIs</div><div class="text-silver text-xs">Objetivos que tu equipo realmente ejecute</div></div>
+          <div class="glass-card rounded-2xl p-6 text-center"><div class="w-10 h-10 rounded-xl flex items-center justify-center mx-auto mb-3" style="background:rgba(96,165,250,0.1);border:1px solid rgba(96,165,250,0.2);"><i data-lucide="users" class="w-5 h-5" style="color:#60a5fa;"></i></div><div class="text-white font-bold text-sm mb-1">Equipos Comerciales</div><div class="text-silver text-xs">Metodología de ventas y seguimiento efectivo</div></div>
+          <div class="glass-card rounded-2xl p-6 text-center"><div class="w-10 h-10 rounded-xl flex items-center justify-center mx-auto mb-3" style="background:rgba(167,139,250,0.1);border:1px solid rgba(167,139,250,0.2);"><i data-lucide="laptop" class="w-5 h-5" style="color:#a78bfa;"></i></div><div class="text-white font-bold text-sm mb-1">Adopción Tecnológica</div><div class="text-silver text-xs">Entrenamiento en ERP, CRM y Cloud</div></div>
+          <div class="glass-card rounded-2xl p-6 text-center"><div class="w-10 h-10 rounded-xl flex items-center justify-center mx-auto mb-3" style="background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.2);"><i data-lucide="bar-chart-2" class="w-5 h-5" style="color:#fbbf24;"></i></div><div class="text-white font-bold text-sm mb-1">Procesos y Flujos</div><div class="text-silver text-xs">Rediseño para eliminar cuellos de botella</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ EXPERIENCIA Y NÚMEROS ═══════════ -->
+<section class="py-20 px-6 relative" style="background:rgba(0,0,0,0.25);">
+  <div class="orb w-80 h-80 left-0 top-0" style="background:rgba(0,229,255,0.04);"></div>
+  <div class="max-w-7xl mx-auto">
+    <div class="grid md:grid-cols-2 gap-16 items-center">
+      <!-- Texto experiencia -->
+      <div class="reveal">
+        <div class="tag-pill inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono mb-8"><i data-lucide="award" class="w-3 h-3"></i> NUESTRA EXPERIENCIA</div>
+        <h2 class="text-4xl md:text-5xl font-black text-white leading-tight mb-6">
+          Más de 5 años traduciendo<br/><span class="text-gradient">tecnología en resultados</span>
+        </h2>
+        <p class="text-silver leading-relaxed mb-8">
+          Fundada por profesionales con experiencia en transformación digital corporativa en Ecuador, JC Tech Partners nació con una misión clara: eliminar la brecha entre la complejidad técnica y la rentabilidad del negocio. Hemos trabajado con PYMES y corporaciones en múltiples sectores, desde retail y manufactura hasta servicios financieros y logística.
+        </p>
+        <!-- Timeline experiencia -->
+        <div class="space-y-6">
+          <div class="flex gap-4">
+            <div class="flex flex-col items-center"><div class="exp-dot"></div><div class="exp-line h-12"></div></div>
+            <div class="pb-6"><div class="text-white font-bold mb-1">Especialización en mercado ecuatoriano</div><div class="text-silver text-sm">Conocimiento profundo de la realidad empresarial local: regulaciones SRI, facturación electrónica, integración con sistemas legados nacionales.</div></div>
+          </div>
+          <div class="flex gap-4">
+            <div class="flex flex-col items-center"><div class="exp-dot"></div><div class="exp-line h-12"></div></div>
+            <div class="pb-6"><div class="text-white font-bold mb-1">Metodología probada en +120 diagnósticos</div><div class="text-silver text-sm">Nuestro Tech Health Score™ identifica en 30 minutos lo que otros tardan semanas en detectar, con una precisión validada por cientos de implementaciones.</div></div>
+          </div>
+          <div class="flex gap-4">
+            <div class="flex flex-col items-center"><div class="exp-dot"></div><div class="exp-line h-8"></div></div>
+            <div><div class="text-white font-bold mb-1">Red de partners certificados en Ecuador</div><div class="text-silver text-sm">Trabajamos con los mejores implementadores nacionales, garantizando soporte local, en español y con conocimiento del contexto de negocio ecuatoriano.</div></div>
+          </div>
+        </div>
+      </div>
+      <!-- Métricas visuales -->
+      <div class="reveal reveal-delay-2">
+        <div class="grid grid-cols-2 gap-4 mb-6">
+          <div class="glass-card rounded-2xl p-6 text-center"><div class="text-5xl font-black mb-2" style="color:#00E5FF;">5+</div><div class="text-white font-semibold text-sm">Años de experiencia</div><div class="text-silver text-xs mt-1">en transformación digital</div></div>
+          <div class="glass-card rounded-2xl p-6 text-center"><div class="text-5xl font-black mb-2" style="color:#00E5FF;">120+</div><div class="text-white font-semibold text-sm">Empresas diagnosticadas</div><div class="text-silver text-xs mt-1">en todo Ecuador</div></div>
+          <div class="glass-card rounded-2xl p-6 text-center"><div class="text-5xl font-black mb-2" style="color:#00E5FF;">98%</div><div class="text-white font-semibold text-sm">Satisfacción del cliente</div><div class="text-silver text-xs mt-1">en implementaciones</div></div>
+          <div class="glass-card rounded-2xl p-6 text-center"><div class="text-5xl font-black mb-2" style="color:#00E5FF;">3.2x</div><div class="text-white font-semibold text-sm">ROI promedio</div><div class="text-silver text-xs mt-1">en el primer año</div></div>
+        </div>
+        <!-- Sectores con barras -->
+        <div class="glass-card-static rounded-2xl p-6">
+          <div class="text-xs font-mono tracking-widest mb-5" style="color:#00E5FF;">SECTORES CON MAYOR IMPACTO</div>
+          <div class="space-y-4">
+            <div><div class="flex justify-between text-sm mb-2"><span class="text-silver">Retail y Comercio</span><span class="text-white font-semibold">34%</span></div><div class="prog-bar"><div class="prog-fill" data-pct="0.34"></div></div></div>
+            <div><div class="flex justify-between text-sm mb-2"><span class="text-silver">Servicios y Consultoría</span><span class="text-white font-semibold">28%</span></div><div class="prog-bar"><div class="prog-fill" data-pct="0.28"></div></div></div>
+            <div><div class="flex justify-between text-sm mb-2"><span class="text-silver">Manufactura e Industria</span><span class="text-white font-semibold">22%</span></div><div class="prog-bar"><div class="prog-fill" data-pct="0.22"></div></div></div>
+            <div><div class="flex justify-between text-sm mb-2"><span class="text-silver">Logística y Distribución</span><span class="text-white font-semibold">16%</span></div><div class="prog-bar"><div class="prog-fill" data-pct="0.16"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CASOS DE ÉXITO ═══════════ -->
+<section id="casos" class="py-28 px-6 relative overflow-hidden">
+  <div class="orb w-96 h-96 -right-20 top-20" style="background:rgba(0,229,255,0.05);"></div>
+  <div class="orb w-64 h-64 left-0 bottom-0" style="background:rgba(96,165,250,0.04);"></div>
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16 reveal">
+      <div class="tag-pill inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono mb-6"><i data-lucide="trophy" class="w-3 h-3"></i> CASOS DE ÉXITO</div>
+      <h2 class="text-4xl md:text-6xl font-black text-white leading-tight mb-6">
+        Resultados reales,<br/><span class="text-gradient">empresas ecuatorianas</span>
+      </h2>
+      <p class="text-silver text-lg max-w-2xl mx-auto">No hablamos de posibilidades. Mostramos lo que ya hemos logrado con empresas como la tuya.</p>
+    </div>
+
+    <!-- Grid casos grandes -->
+    <div class="grid md:grid-cols-2 gap-6 mb-6">
+
+      <!-- Caso 1 — Distribuidora -->
+      <div class="caso-card color-1 p-8 reveal reveal-delay-1">
+        <span class="quote-mark">"</span>
+        <div class="flex items-start justify-between mb-6 mt-2">
+          <div>
+            <div class="text-xs font-mono tracking-widest mb-2" style="color:#00E5FF;">CASO 01 · DISTRIBUIDORA · QUITO</div>
+            <h3 class="text-xl font-bold text-white">Distribuidora de alimentos redujo su tiempo de cierre financiero de 7 días a 6 horas</h3>
+          </div>
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 ml-4" style="background:rgba(0,229,255,0.1);border:1px solid rgba(0,229,255,0.2);">
+            <i data-lucide="package" class="w-6 h-6" style="color:#00E5FF;"></i>
+          </div>
+        </div>
+        <p class="text-silver text-sm leading-relaxed mb-6">
+          Una distribuidora con 45 empleados en Quito operaba con 4 sistemas desconectados entre sí: facturación, inventario, nómina y contabilidad. El cierre de mes requería 3 personas trabajando 7 días seguidos. Implementamos un ERP centralizado con integración al SRI y en 90 días transformamos su operación financiera por completo.
+        </p>
+        <div class="grid grid-cols-3 gap-4 mb-6">
+          <div class="text-center p-3 rounded-xl" style="background:rgba(0,229,255,0.06);">
+            <div class="text-2xl font-black" style="color:#00E5FF;">94%</div>
+            <div class="text-silver text-xs mt-1">Menos tiempo de cierre</div>
+          </div>
+          <div class="text-center p-3 rounded-xl" style="background:rgba(0,229,255,0.06);">
+            <div class="text-2xl font-black" style="color:#00E5FF;">-85%</div>
+            <div class="text-silver text-xs mt-1">Horas de trabajo manual</div>
+          </div>
+          <div class="text-center p-3 rounded-xl" style="background:rgba(0,229,255,0.06);">
+            <div class="text-2xl font-black" style="color:#00E5FF;">90d</div>
+            <div class="text-silver text-xs mt-1">Tiempo de implementación</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 pt-6" style="border-top:1px solid rgba(255,255,255,0.06);">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0" style="background:linear-gradient(135deg,#00E5FF,#0066aa);">MV</div>
+          <div>
+            <div class="text-white text-sm font-semibold">María V., Gerente Financiero</div>
+            <div class="text-silver text-xs">Empresa distribuidora · Quito, Ecuador</div>
+          </div>
+          <div class="ml-auto flex gap-0.5">
+            <span style="color:#fbbf24;">★★★★★</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Caso 2 — Inmobiliaria -->
+      <div class="caso-card color-2 p-8 reveal reveal-delay-2">
+        <span class="quote-mark" style="color:#60a5fa;">"</span>
+        <div class="flex items-start justify-between mb-6 mt-2">
+          <div>
+            <div class="text-xs font-mono tracking-widest mb-2" style="color:#60a5fa;">CASO 02 · INMOBILIARIA · GUAYAQUIL</div>
+            <h3 class="text-xl font-bold text-white">Inmobiliaria triplicó su tasa de cierre de ventas con CRM en 60 días</h3>
+          </div>
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 ml-4" style="background:rgba(96,165,250,0.1);border:1px solid rgba(96,165,250,0.2);">
+            <i data-lucide="building-2" class="w-6 h-6" style="color:#60a5fa;"></i>
+          </div>
+        </div>
+        <p class="text-silver text-sm leading-relaxed mb-6">
+          Una inmobiliaria con 12 asesores en Guayaquil perdía el 70% de sus prospectos por falta de seguimiento. Los agentes trabajaban con hojas de cálculo y recordatorios en WhatsApp. Diagnosticamos el problema, implementamos un CRM con automatización de follow-ups y capacitamos a todo el equipo comercial en 3 sesiones intensivas.
+        </p>
+        <div class="grid grid-cols-3 gap-4 mb-6">
+          <div class="text-center p-3 rounded-xl" style="background:rgba(96,165,250,0.06);">
+            <div class="text-2xl font-black" style="color:#60a5fa;">3x</div>
+            <div class="text-silver text-xs mt-1">Tasa de cierre</div>
+          </div>
+          <div class="text-center p-3 rounded-xl" style="background:rgba(96,165,250,0.06);">
+            <div class="text-2xl font-black" style="color:#60a5fa;">68%</div>
+            <div class="text-silver text-xs mt-1">Menos leads perdidos</div>
+          </div>
+          <div class="text-center p-3 rounded-xl" style="background:rgba(96,165,250,0.06);">
+            <div class="text-2xl font-black" style="color:#60a5fa;">60d</div>
+            <div class="text-silver text-xs mt-1">Resultados visibles</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 pt-6" style="border-top:1px solid rgba(255,255,255,0.06);">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0" style="background:linear-gradient(135deg,#60a5fa,#1d4ed8);">CR</div>
+          <div>
+            <div class="text-white text-sm font-semibold">Carlos R., Gerente Comercial</div>
+            <div class="text-silver text-xs">Empresa inmobiliaria · Guayaquil, Ecuador</div>
+          </div>
+          <div class="ml-auto flex gap-0.5">
+            <span style="color:#fbbf24;">★★★★★</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grid casos secundarios -->
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <!-- Caso 3 -->
+      <div class="caso-card color-3 p-7 reveal reveal-delay-1">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(167,139,250,0.1);border:1px solid rgba(167,139,250,0.2);"><i data-lucide="shield-check" class="w-5 h-5" style="color:#a78bfa;"></i></div>
+          <div><div class="text-xs font-mono" style="color:#a78bfa;">CIBERSEGURIDAD · CUENCA</div></div>
+        </div>
+        <h4 class="text-lg font-bold text-white mb-3">Clínica privada protege datos de sus pacientes tras intento de ataque</h4>
+        <p class="text-silver text-sm leading-relaxed mb-5">Una clínica en Cuenca sufrió un intento de ransomware que expuso su vulnerabilidad. Implementamos seguridad endpoint + backup en nube en 30 días. Cero incidentes desde entonces.</p>
+        <div class="flex items-center justify-between pt-4" style="border-top:1px solid rgba(255,255,255,0.06);">
+          <div><div class="text-white text-xs font-semibold">Andrea M., Directora</div><div class="text-silver text-xs">Clínica privada · Cuenca, Ecuador</div></div>
+          <div class="text-xl font-black" style="color:#a78bfa;">0</div>
+        </div>
+        <div class="text-silver text-xs text-right">incidentes post-impl.</div>
+      </div>
+
+      <!-- Caso 4 -->
+      <div class="caso-card color-4 p-7 reveal reveal-delay-2">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.2);"><i data-lucide="shopping-cart" class="w-5 h-5" style="color:#fbbf24;"></i></div>
+          <div><div class="text-xs font-mono" style="color:#fbbf24;">E-COMMERCE · QUITO</div></div>
+        </div>
+        <h4 class="text-lg font-bold text-white mb-3">Tienda de moda lanzó su canal online y recuperó la inversión en el primer trimestre</h4>
+        <p class="text-silver text-sm leading-relaxed mb-5">Una boutique con 2 locales en Quito no tenía presencia digital. Diagnosticamos su modelo, diseñamos la arquitectura e-commerce y coordinamos la implementación con nuestro partner. Resultados en 45 días.</p>
+        <div class="flex items-center justify-between pt-4" style="border-top:1px solid rgba(255,255,255,0.06);">
+          <div><div class="text-white text-xs font-semibold">Valeria T., Gerente General</div><div class="text-silver text-xs">Tienda de moda · Quito, Ecuador</div></div>
+          <div class="text-xl font-black" style="color:#fbbf24;">ROI+</div>
+        </div>
+        <div class="text-silver text-xs text-right">recuperado en 90 días</div>
+      </div>
+
+      <!-- Caso 5 — Cloud -->
+      <div class="caso-card color-1 p-7 reveal reveal-delay-3">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(0,229,255,0.1);border:1px solid rgba(0,229,255,0.2);"><i data-lucide="cloud" class="w-5 h-5" style="color:#00E5FF;"></i></div>
+          <div><div class="text-xs font-mono" style="color:#00E5FF;">CLOUD AWS · GUAYAQUIL</div></div>
+        </div>
+        <h4 class="text-lg font-bold text-white mb-3">Empresa logística migró a la nube y redujo significativamente sus costos de infraestructura</h4>
+        <p class="text-silver text-sm leading-relaxed mb-5">Una empresa de logística con bodegas en la Costa pagaba en exceso por servidores físicos desactualizados. Diagnosticamos su arquitectura, recomendamos la solución cloud adecuada y supervisamos la migración completa.</p>
+        <div class="flex items-center justify-between pt-4" style="border-top:1px solid rgba(255,255,255,0.06);">
+          <div><div class="text-white text-xs font-semibold">Roberto L., CTO</div><div class="text-silver text-xs">Empresa logística · Costa, Ecuador</div></div>
+          <div class="text-xl font-black" style="color:#00E5FF;">42%</div>
+        </div>
+        <div class="text-silver text-xs text-right">ahorro en infraestructura</div>
+      </div>
+
+    </div>
+
+    <!-- CTA casos -->
+    <div class="text-center mt-16 reveal">
+      <div class="glass-card-static rounded-2xl p-8 inline-block max-w-2xl">
+        <p class="text-white font-bold text-lg mb-2">¿Tu empresa podría ser el próximo caso de éxito?</p>
+        <p class="text-silver text-sm mb-6">Cada diagnóstico es único. En 30 minutos te decimos exactamente qué está frenando tu crecimiento y cómo solucionarlo.</p>
+        <a href="#contacto" class="btn-electric px-10 py-4 rounded-xl text-base font-bold cursor-none inline-flex items-center gap-2 glow-pulse">
+          <i data-lucide="rocket" class="w-5 h-5"></i>
+          <span>Solicitar mi Auditoría Gratuita</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ ROI ═══════════ -->
+<section class="py-20 px-6 relative" style="background:rgba(0,0,0,0.2);">
+  <div class="max-w-7xl mx-auto">
+    <div class="glass-card rounded-3xl p-10 md:p-16 relative overflow-hidden reveal" style="border-color:rgba(0,229,255,0.12);">
+      <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse at 70% 50%,rgba(0,229,255,0.06),transparent 60%);"></div>
+      <div class="grid md:grid-cols-2 gap-12 items-center relative z-10">
+        <div>
+          <div class="tag-pill inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono mb-6"><i data-lucide="bar-chart-3" class="w-3 h-3"></i> RETORNO DE INVERSIÓN</div>
+          <h2 class="text-4xl md:text-5xl font-black text-white leading-tight mb-6">La tecnología correcta no es un costo.<br/><span class="text-gradient">Es tu mejor vendedor.</span></h2>
+          <p class="text-silver leading-relaxed mb-8">Las empresas con el ecosistema correcto reportan en promedio <strong class="text-white">35% menos costos operativos</strong> y <strong class="text-white">40% más velocidad de cierre</strong> en los primeros 12 meses.</p>
+          <a href="#contacto" class="btn-electric px-8 py-4 rounded-xl text-base font-bold cursor-none inline-flex items-center gap-2"><span>Agenda tu auditoría →</span></a>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="glass-card rounded-2xl p-6 text-center"><div class="text-4xl font-black mb-2" style="color:#00E5FF;">35%</div><div class="text-silver text-sm">Reducción de costos operativos</div></div>
+          <div class="glass-card rounded-2xl p-6 text-center"><div class="text-4xl font-black mb-2" style="color:#00E5FF;">3.2x</div><div class="text-silver text-sm">Retorno promedio año 1</div></div>
+          <div class="glass-card rounded-2xl p-6 text-center"><div class="text-4xl font-black mb-2" style="color:#00E5FF;">40%</div><div class="text-silver text-sm">Más velocidad de ventas</div></div>
+          <div class="glass-card rounded-2xl p-6 text-center"><div class="text-4xl font-black mb-2" style="color:#00E5FF;">90d</div><div class="text-silver text-sm">Implementación típica</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CONTACTO ═══════════ -->
+<section id="contacto" class="py-28 px-6 relative overflow-hidden">
+  <div class="orb w-96 h-96 left-1/4 top-0" style="background:rgba(0,229,255,0.06);"></div>
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-20 reveal">
+      <div class="tag-pill inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono mb-6"><span class="w-2 h-2 rounded-full animate-pulse" style="background:#00E5FF;"></span> AGENDA TU SESIÓN ESTRATÉGICA</div>
+      <h2 class="font-black text-white leading-none mb-6" style="font-size:clamp(2.5rem,6vw,5rem);">Tu empresa merece<br/><span class="text-gradient">tecnología de élite.</span></h2>
+      <p class="text-silver text-xl max-w-2xl mx-auto mb-4">30 minutos de auditoría gratuita pueden revelar oportunidades de ahorro que no sabías que existían.</p>
+      <p class="font-mono text-sm tracking-widest" style="color:#00E5FF;">SIN COSTO · SIN COMPROMISO · SIN TECNICISMOS</p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-10" x-data="contactForm()">
+
+      <!-- Formulario -->
+      <div class="glass-card rounded-3xl p-10 reveal reveal-delay-1" style="border-color:rgba(0,229,255,0.1);">
+        <h3 class="text-2xl font-bold text-white mb-2">Reserva tu Auditoría VIP</h3>
+        <p class="text-silver text-sm mb-8">Completa el formulario. Te confirmamos en menos de 4 horas hábiles.</p>
+        <div class="space-y-4">
+          <div class="grid grid-cols-2 gap-4">
+            <div><label class="text-xs text-silver mb-2 block font-medium">Nombre *</label><input type="text" placeholder="Carlos Rodríguez" x-model="name" class="input-glass px-4 py-3 rounded-xl text-sm" /></div>
+            <div><label class="text-xs text-silver mb-2 block font-medium">Cargo</label><input type="text" placeholder="Gerente General" x-model="role" class="input-glass px-4 py-3 rounded-xl text-sm" /></div>
+          </div>
+          <div><label class="text-xs text-silver mb-2 block font-medium">Empresa</label><input type="text" placeholder="Nombre de tu empresa" x-model="company" class="input-glass px-4 py-3 rounded-xl text-sm" /></div>
+          <div class="grid grid-cols-2 gap-4">
+            <div><label class="text-xs text-silver mb-2 block font-medium">Email *</label><input type="email" placeholder="carlos@empresa.com" x-model="email" class="input-glass px-4 py-3 rounded-xl text-sm" /></div>
+            <div><label class="text-xs text-silver mb-2 block font-medium">Ciudad</label>
+              <select x-model="city" class="input-glass px-4 py-3 rounded-xl text-sm">
+                <option value="">Seleccionar...</option><option>Quito</option><option>Guayaquil</option><option>Cuenca</option><option>Ambato</option><option>Loja</option><option>Manta</option><option>Santo Domingo</option><option>Otra ciudad</option>
+              </select>
+            </div>
+          </div>
+          <div><label class="text-xs text-silver mb-2 block font-medium">Área de necesidad</label>
+            <select x-model="need" class="input-glass px-4 py-3 rounded-xl text-sm">
+              <option value="">Seleccionar área crítica...</option>
+              <option>CRM / Automatización de Ventas</option><option>ERP / Finanzas Integradas</option>
+              <option>Ciberseguridad Corporativa</option><option>Infraestructura Cloud</option>
+              <option>E-Commerce y Ventas Online</option><option>Capacitación Equipos Comerciales</option>
+              <option>Diagnóstico Integral</option>
+            </select>
+          </div>
+          <div><label class="text-xs text-silver mb-2 block font-medium">WhatsApp / Teléfono *</label><input type="tel" placeholder="+593 99 999 9999" x-model="phone" class="input-glass px-4 py-3 rounded-xl text-sm" /></div>
+
+          <!-- Estados -->
+          <div x-show="status==='sending'" class="status-sending p-3 rounded-xl text-sm text-center font-medium"><span class="spin mr-2">⟳</span>Enviando solicitud a José Cevallos...</div>
+          <div x-show="status==='success'" class="status-success p-4 rounded-xl text-sm text-center">
+            <div class="font-bold text-base mb-1">✅ ¡Solicitud enviada con éxito!</div>
+            <div>José recibirá tu información y se contactará contigo en menos de 4 horas hábiles.</div>
+          </div>
+          <div x-show="status==='error'" class="status-error p-3 rounded-xl text-sm text-center">⚠️ Error al enviar. Escríbenos directo a <strong><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="95fffae6f0bbf6f0e3f4f9f9fae6aca2d5fae0e1f9fafafebbf6faf8">[email&#160;protected]</a></strong></div>
+
+          <button @click="submitForm()" :disabled="!canSubmit" class="btn-electric w-full py-4 rounded-xl text-base font-bold cursor-none mt-2">
+            <span class="flex items-center justify-center gap-2">
+              <i data-lucide="send" class="w-5 h-5"></i>
+              <span x-text="status==='sending' ? 'Enviando...' : 'Solicitar Auditoría Gratuita →'"></span>
+            </span>
+          </button>
+          <p class="text-silver text-xs text-center opacity-60">Tu solicitud llega directamente a <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="bed4ddcadbddd6cedfcccad0dbcccdfed9d3dfd7d290ddd1d3">[email&#160;protected]</a></p>
+        </div>
+      </div>
+
+      <!-- Contacto directo + mini casos -->
+      <div class="flex flex-col gap-6 reveal reveal-delay-2">
+
+        <!-- Contacto -->
+        <div class="glass-card rounded-3xl p-8" style="border-color:rgba(0,229,255,0.08);">
+          <div class="text-xs font-mono tracking-widest mb-5" style="color:#00E5FF;">CONTACTO DIRECTO</div>
+          <div class="space-y-3">
+            <a href="/cdn-cgi/l/email-protection#066c657263656e766774726863747546616b676f6a2865696b" class="contact-row flex items-center gap-4 p-3 rounded-xl cursor-none" onmouseover="this.style.borderColor='rgba(0,229,255,0.3)';this.style.background='rgba(0,229,255,0.05)';" onmouseout="this.style.borderColor='rgba(255,255,255,0.05)';this.style.background='rgba(255,255,255,0.02)';">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(0,229,255,0.08);border:1px solid rgba(0,229,255,0.15);"><i data-lucide="mail" class="w-4 h-4" style="color:#00E5FF;"></i></div>
+              <div class="flex-1"><div class="text-xs text-silver">Email corporativo</div><div class="text-white text-sm font-semibold"><span class="__cf_email__" data-cfemail="9cf6ffe8f9fff4ecfdeee8f2f9eeefdcfbf1fdf5f0b2fff3f1">[email&#160;protected]</span></div></div>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-silver opacity-50"></i>
+            </a>
+            <a href="https://wa.me/593995322281?text=Hola%20José%2C%20me%20interesa%20agendar%20una%20Auditoría%20Tecnológica%20con%20JC%20Tech%20Partners." target="_blank" rel="noopener" class="contact-row flex items-center gap-4 p-3 rounded-xl cursor-none" onmouseover="this.style.borderColor='rgba(37,211,102,0.35)';this.style.background='rgba(37,211,102,0.05)';" onmouseout="this.style.borderColor='rgba(255,255,255,0.05)';this.style.background='rgba(255,255,255,0.02)';">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(37,211,102,0.1);border:1px solid rgba(37,211,102,0.2);">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              </div>
+              <div class="flex-1"><div class="text-xs text-silver">WhatsApp ejecutivo</div><div class="text-white text-sm font-semibold">+593 99 532 2281</div></div>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-silver opacity-50"></i>
+            </a>
+            <a href="/cdn-cgi/l/email-protection#d5bfb6a1b0b6bda5b4a7a1bbb0a7a695b2b8b4bcb9fbb6bab8eaa6a0b7bfb0b6a1e896babba1b4b6a1baf0e7e599bcbbbeb0b19cbbf0e7e5f090e7f0ede5f0ece1f0e7e59f96f0e7e581b0b6bdf0e7e585b4a7a1bbb0a7a6" class="contact-row flex items-center gap-4 p-3 rounded-xl cursor-none" onmouseover="this.style.borderColor='rgba(10,102,194,0.4)';this.style.background='rgba(10,102,194,0.06)';" onmouseout="this.style.borderColor='rgba(255,255,255,0.05)';this.style.background='rgba(255,255,255,0.02)';">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(10,102,194,0.15);border:1px solid rgba(10,102,194,0.25);"><i data-lucide="linkedin" class="w-4 h-4" style="color:#0a66c2;"></i></div>
+              <div class="flex-1"><div class="text-xs text-silver">LinkedIn</div><div class="text-white text-sm font-semibold">JC Tech Partners</div><div class="text-xs" style="color:#00E5FF;">Próximamente · Click para escribirnos</div></div>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-silver opacity-50"></i>
+            </a>
+            <div class="contact-row flex items-center gap-4 p-3 rounded-xl">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(0,229,255,0.08);border:1px solid rgba(0,229,255,0.15);"><i data-lucide="map-pin" class="w-4 h-4" style="color:#00E5FF;"></i></div>
+              <div><div class="text-xs text-silver">Cobertura</div><div class="text-white text-sm font-semibold">Ecuador — Presencia Nacional</div><div class="text-silver text-xs">Reuniones presenciales y virtuales</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini garantías -->
+        <div class="glass-card rounded-3xl p-8" style="border-color:rgba(0,229,255,0.08);">
+          <div class="text-xs font-mono tracking-widest mb-5" style="color:#00E5FF;">POR QUÉ ELEGIRNOS</div>
+          <div class="space-y-4">
+            <div class="flex items-start gap-3"><div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5" style="background:rgba(0,229,255,0.1);border:1px solid rgba(0,229,255,0.2);"><i data-lucide="shield-check" class="w-4 h-4" style="color:#00E5FF;"></i></div><div><div class="text-white text-sm font-semibold">Independencia total</div><div class="text-silver text-xs mt-0.5">No somos vendedores de software. Recomendamos lo que realmente necesitas, sin comisiones ocultas.</div></div></div>
+            <div class="flex items-start gap-3"><div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5" style="background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.2);"><i data-lucide="check-circle-2" class="w-4 h-4" style="color:#4ade80;"></i></div><div><div class="text-white text-sm font-semibold">Auditoría 100% gratuita</div><div class="text-silver text-xs mt-0.5">30 minutos sin costo, sin compromiso. Si no hay valor para ti, te lo decimos con honestidad.</div></div></div>
+            <div class="flex items-start gap-3"><div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5" style="background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.2);"><i data-lucide="zap" class="w-4 h-4" style="color:#fbbf24;"></i></div><div><div class="text-white text-sm font-semibold">Resultados desde el día 1</div><div class="text-silver text-xs mt-0.5">El diagnóstico ya aporta valor. Saldrás de la sesión con claridad sobre tus próximos pasos.</div></div></div>
+            <div class="flex items-start gap-3"><div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5" style="background:rgba(167,139,250,0.1);border:1px solid rgba(167,139,250,0.2);"><i data-lucide="map-pin" class="w-4 h-4" style="color:#a78bfa;"></i></div><div><div class="text-white text-sm font-semibold">Conocemos Ecuador</div><div class="text-silver text-xs mt-0.5">Contexto local real: SRI, regulaciones, cultura empresarial ecuatoriana. No somos una consultora genérica.</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="mt-20 pt-10 reveal" style="border-top:1px solid rgba(255,255,255,0.05);">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <a href="#inicio" style="filter:drop-shadow(0 0 8px rgba(0,229,255,0.3));">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 60" height="40" width="auto">
+            <polygon points="22,10 44,2 44,34 22,42" fill="#1a2744" stroke="#00E5FF" stroke-width="0.8"/>
+            <polygon points="44,2 62,10 62,42 44,34" fill="#0f1a30" stroke="#00E5FF" stroke-width="0.8"/>
+            <polygon points="22,42 44,34 62,42 40,50" fill="#243058" stroke="#00E5FF" stroke-width="0.8"/>
+            <circle cx="42" cy="26" r="2.2" fill="#00E5FF" opacity="0.9"/>
+            <line x1="42" y1="26" x2="20" y2="10" stroke="#00E5FF" stroke-width="0.6" opacity="0.6"/>
+            <line x1="42" y1="26" x2="62" y2="10" stroke="#00E5FF" stroke-width="0.6" opacity="0.6"/>
+            <line x1="42" y1="26" x2="42" y2="2"  stroke="#00E5FF" stroke-width="0.6" opacity="0.6"/>
+            <text x="33" y="32" font-family="Arial Black,sans-serif" font-weight="900" font-size="13" fill="url(#gF)" letter-spacing="-1">JC</text>
+            <defs><linearGradient id="gF" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#a8c8ff"/></linearGradient></defs>
+            <text x="70" y="22" font-family="'Plus Jakarta Sans',Arial,sans-serif" font-weight="800" font-size="11" fill="#ffffff" letter-spacing="1.2">JC TECH PARTNERS</text>
+            <text x="70" y="37" font-family="'Space Mono',monospace" font-size="6.5" fill="#00E5FF" letter-spacing="1.5">DIAGNÓSTICO &amp; INTEGRACIÓN TEC.</text>
+          </svg>
+        </a>
+        <div class="text-silver text-xs text-center">© 2025 JC Tech Partners · Ecuador · Todos los derechos reservados</div>
+        <div class="text-silver text-xs italic max-w-xs text-center md:text-right">"Tú dirige el crecimiento, nosotros integramos la tecnología."</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CHATBOT WHATSAPP ═══════════ -->
+<div id="waChat" x-data="waBot()" style="position:fixed;bottom:20px;right:16px;z-index:9000;">
+
+  <!-- Botón flotante -->
+  <button @click="toggle()" id="waBubble"
+    style="width:58px;height:58px;border-radius:50%;background:#25D366;border:none;box-shadow:0 4px 24px rgba(37,211,102,0.45);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .2s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation;">
+    <svg viewBox="0 0 24 24" width="30" height="30" fill="white">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </button>
+
+  <!-- Tooltip inicial -->
+  <div x-show="!open && showTooltip" x-transition
+    style="position:fixed;bottom:90px;right:20px;background:#1a2744;border:1px solid rgba(0,229,255,0.25);border-radius:12px;padding:10px 14px;width:190px;font-size:0.8rem;color:#CBD5E8;box-shadow:0 8px 30px rgba(0,0,0,0.3);z-index:8999;">
+    <div style="color:#00E5FF;font-weight:700;margin-bottom:3px;">¿Tienes dudas?</div>
+    Escríbenos por WhatsApp, te respondemos al instante 👋
+    <div style="position:absolute;bottom:-6px;right:24px;width:12px;height:12px;background:#1a2744;border-right:1px solid rgba(0,229,255,0.25);border-bottom:1px solid rgba(0,229,255,0.25);transform:rotate(45deg);"></div>
+  </div>
+
+  <!-- Ventana del chat — RESPONSIVE MÓVIL -->
+  <div x-show="open" x-transition
+    style="position:fixed;bottom:90px;right:12px;left:12px;max-width:360px;margin-left:auto;background:#0D1425;border:1px solid rgba(0,229,255,0.2);border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.6);z-index:8999;">
+
+    <!-- Header -->
+    <div style="background:linear-gradient(135deg,#128C7E,#075E54);padding:14px 16px;display:flex;align-items:center;gap:12px;">
+      <div style="width:38px;height:38px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      </div>
+      <div style="flex:1;min-width:0;">
+        <div style="color:white;font-weight:700;font-size:.88rem;">JC Tech Partners</div>
+        <div style="color:rgba(255,255,255,0.7);font-size:.7rem;">● En línea · Responde en minutos</div>
+      </div>
+      <button @click="open=false" style="background:none;border:none;color:rgba(255,255,255,0.7);cursor:pointer;font-size:1.3rem;line-height:1;padding:4px 6px;-webkit-tap-highlight-color:transparent;">✕</button>
+    </div>
+
+    <!-- Cuerpo del chat -->
+    <div style="padding:16px 18px;max-height:340px;overflow-y:auto;" id="waChatBody">
+
+      <!-- Mensaje inicial del bot -->
+      <div style="display:flex;gap:8px;margin-bottom:14px;">
+        <div style="width:28px;height:28px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">
+          <span style="color:white;font-size:.7rem;font-weight:700;">JC</span>
+        </div>
+        <div style="background:#1a2744;border-radius:0 12px 12px 12px;padding:10px 13px;max-width:230px;">
+          <p style="color:#CBD5E8;font-size:.8rem;line-height:1.5;margin:0;" x-text="botMsg"></p>
+          <div style="color:rgba(168,178,200,0.5);font-size:.65rem;text-align:right;margin-top:4px;">ahora</div>
+        </div>
+      </div>
+
+      <!-- Input nombre -->
+      <div x-show="step === 'nombre'" x-transition style="margin-top:8px;">
+        <input x-model="botName" @keyup.enter="nextStep('nombre')" type="text" placeholder="Tu nombre completo..."
+          style="width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(0,229,255,0.3);border-radius:10px;padding:10px 13px;color:#CBD5E8;font-size:.82rem;outline:none;font-family:inherit;" />
+        <button @click="nextStep('nombre')" style="width:100%;margin-top:8px;background:#25D366;border:none;border-radius:10px;padding:10px;color:white;font-weight:700;font-size:.82rem;cursor:pointer;">Continuar →</button>
+      </div>
+
+      <!-- Input empresa -->
+      <div x-show="step === 'empresa'" x-transition style="margin-top:8px;">
+        <input x-model="botEmpresa" @keyup.enter="nextStep('empresa')" type="text" placeholder="Nombre de tu empresa o negocio..."
+          style="width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(0,229,255,0.3);border-radius:10px;padding:10px 13px;color:#CBD5E8;font-size:.82rem;outline:none;font-family:inherit;" />
+        <button @click="nextStep('empresa')" style="width:100%;margin-top:8px;background:#25D366;border:none;border-radius:10px;padding:10px;color:white;font-weight:700;font-size:.82rem;cursor:pointer;">Continuar →</button>
+      </div>
+
+      <!-- Selección sector/nicho (reemplaza al teléfono) -->
+      <div x-show="step === 'sector'" x-transition style="margin-top:8px;">
+        <p style="color:#CBD5E8;font-size:.78rem;margin-bottom:8px;">Selecciona el sector de tu empresa:</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+          <template x-for="s in ['Comercio / Retail','Servicios / Consultoría','Manufactura / Industria','Salud / Clínicas','Inmobiliario','Logística','Educación','Otro sector']" :key="s">
+            <button @click="selectSector(s)"
+              style="background:rgba(0,229,255,0.07);border:1px solid rgba(0,229,255,0.25);border-radius:10px;padding:8px 6px;color:#00E5FF;font-size:.73rem;cursor:pointer;transition:background .2s;text-align:center;"
+              onmouseover="this.style.background='rgba(0,229,255,0.18)'" onmouseout="this.style.background='rgba(0,229,255,0.07)'"
+              x-text="s"></button>
+          </template>
+        </div>
+      </div>
+
+      <!-- Selección necesidad tecnológica -->
+      <div x-show="step === 'necesidad'" x-transition style="margin-top:8px;">
+        <p style="color:#CBD5E8;font-size:.78rem;margin-bottom:8px;">¿Qué necesitas principalmente?</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+          <template x-for="op in ['CRM / Ventas','ERP / Finanzas','Ciberseguridad','Cloud / Servidores','E-Commerce','Capacitación','Diagnóstico general']" :key="op">
+            <button @click="selectNeed(op)"
+              style="background:rgba(0,229,255,0.07);border:1px solid rgba(0,229,255,0.25);border-radius:10px;padding:8px 6px;color:#00E5FF;font-size:.73rem;cursor:pointer;transition:background .2s;text-align:center;"
+              onmouseover="this.style.background='rgba(0,229,255,0.18)'" onmouseout="this.style.background='rgba(0,229,255,0.07)'"
+              x-text="op"></button>
+          </template>
+        </div>
+      </div>
+
+      <!-- Botón final WhatsApp -->
+      <div x-show="step === 'final'" x-transition style="margin-top:8px;">
+        <a :href="waLink" target="_blank" rel="noopener"
+          style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:#25D366;border:none;border-radius:10px;padding:12px;color:white;font-weight:700;font-size:.85rem;text-decoration:none;transition:background .2s;"
+          onmouseover="this.style.background='#128C7E'" onmouseout="this.style.background='#25D366'">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Abrir WhatsApp con José
+        </a>
+        <p style="color:rgba(168,178,200,0.5);font-size:.7rem;text-align:center;margin-top:8px;">Se abrirá WhatsApp con tu información lista para enviar</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  document.addEventListener('alpine:init', () => {
+    Alpine.data('waBot', () => ({
+      open: false,
+      showTooltip: true,
+      step: 'nombre',
+      botName: '', botEmpresa: '', botSector: '', botNeed: '',
+      botMsg: '¡Hola! 👋 Soy el asistente de JC Tech Partners. Para conectarte con José en segundos, necesito 3 datos rápidos. ¿Cuál es tu nombre?',
+      waLink: '',
+
+      init() {
+        setTimeout(() => { this.showTooltip = true; }, 3000);
+        setTimeout(() => { this.showTooltip = false; }, 10000);
+      },
+
+      toggle() {
+        this.open = !this.open;
+        this.showTooltip = false;
+      },
+
+      nextStep(current) {
+        if (current === 'nombre') {
+          if (!this.botName.trim()) return;
+          this.botMsg = `¡Hola ${this.botName}! 👋 ¿En qué empresa o negocio trabajas?`;
+          this.step = 'empresa';
+        } else if (current === 'empresa') {
+          if (!this.botEmpresa.trim()) return;
+          this.botMsg = `Perfecto. Para darte la mejor orientación, ¿a qué sector pertenece tu empresa?`;
+          this.step = 'sector';
+        }
+        this.$nextTick(() => {
+          const body = document.getElementById('waChatBody');
+          if (body) body.scrollTop = body.scrollHeight;
+        });
+      },
+
+      selectSector(s) {
+        this.botSector = s;
+        this.botMsg = `Entendido 👍 ¿Cuál es tu mayor reto tecnológico en este momento?`;
+        this.step = 'necesidad';
+        this.$nextTick(() => {
+          const body = document.getElementById('waChatBody');
+          if (body) body.scrollTop = body.scrollHeight;
+        });
+      },
+
+      selectNeed(op) {
+        this.botNeed = op;
+        this.botMsg = `¡Listo ${this.botName}! 🚀 Haz clic abajo y José recibirá toda tu información al instante en WhatsApp.`;
+        const msg = encodeURIComponent(
+          `Hola José! Te escribo desde el sitio web de JC Tech Partners.\n\n` +
+          `📋 *Mis datos:*\n` +
+          `• Nombre: ${this.botName}\n` +
+          `• Empresa: ${this.botEmpresa}\n` +
+          `• Sector: ${this.botSector}\n` +
+          `• Necesidad principal: ${op}\n\n` +
+          `Me gustaría agendar una Auditoría Tecnológica gratuita. ¿Cuándo podemos hablar?`
+        );
+        this.waLink = `https://wa.me/593995322281?text=${msg}`;
+        this.step = 'final';
+        this.$nextTick(() => {
+          const body = document.getElementById('waChatBody');
+          if (body) body.scrollTop = body.scrollHeight;
+        });
+      }
+    }));
+  });
+</script>
+
+<script>
+  window.addEventListener('load', () => {
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+    // Animar barras de progreso cuando entran en viewport
+    const bars = document.querySelectorAll('.prog-fill');
+    const barObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('animated'); barObs.unobserve(e.target); }});
+    }, {threshold: 0.3});
+    bars.forEach(b => barObs.observe(b));
+  });
+  document.addEventListener('DOMContentLoaded', () => {
+    const ring = document.getElementById('cursorRing');
+    if (!ring) return;
+    document.querySelectorAll('a, button, .glass-card, .caso-card').forEach(el => {
+      el.addEventListener('mouseenter', () => ring.classList.add('hovered'));
+      el.addEventListener('mouseleave', () => ring.classList.remove('hovered'));
+    });
+  });
+  /* ── Reveal animation ── */
+  const ro = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); ro.unobserve(e.target); }
+    });
+  }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
+
+  function initReveal() {
+    document.querySelectorAll('.reveal').forEach(el => {
+      if (el.getBoundingClientRect().top < window.innerHeight) {
+        el.classList.add('visible');
+      } else {
+        ro.observe(el);
+      }
+    });
+  }
+
+  /* Run immediately, on DOMContentLoaded, and on load as failsafe */
+  initReveal();
+  document.addEventListener('DOMContentLoaded', initReveal);
+  window.addEventListener('load', initReveal);
+
+  /* Hard failsafe: after 600ms force ALL reveals visible no matter what */
+  setTimeout(() => {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+  }, 600);
+
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+    e.preventDefault();
+    const t = document.querySelector(link.getAttribute('href'));
+    if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+</script>
+</body>
+</html>
